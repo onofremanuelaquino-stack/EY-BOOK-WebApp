@@ -1,0 +1,16 @@
+# real credentials, never commit
+config/db.php
+.env
+
+# uploads (users' files)
+uploads/*
+!uploads/.gitkeep
+
+# editor and OS junk
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# composer, if you use it later
+vendor/
