@@ -1,5 +1,6 @@
 # real credentials, never commit
 config/db.php
+config/ai.php
 .env
 
 # uploads (users' files)
