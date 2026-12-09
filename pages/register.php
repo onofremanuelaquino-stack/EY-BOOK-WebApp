@@ -21,11 +21,13 @@ require __DIR__ . '/../includes/header.php';
 ?>
 <form method="post" class="form narrow">
   <h1>Create account</h1>
-  <?php if ($error): ?><p class="alert"><?= e($error) ?></p><?php endif; ?>
+  <p class="muted">It takes a few seconds — then you can book gear.</p>
+  <?php if ($error): ?><p class="alert" role="alert"><?= e($error) ?></p><?php endif; ?>
   <input type="hidden" name="csrf" value="<?= csrf_token() ?>">
   <label>Name <input name="name" required></label>
-  <label>Email <input type="email" name="email" required></label>
-  <label>Password <input type="password" name="password" minlength="8" required></label>
-  <button class="btn">Sign up</button>
+  <label>Email <input type="email" name="email" autocomplete="email" required></label>
+  <label>Password <input type="password" name="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" required></label>
+  <button class="btn block">Sign up</button>
+  <p class="muted center">Have an account? <a href="<?= base_url('pages/login.php') ?>">Log in</a></p>
 </form>
 <?php require __DIR__ . '/../includes/footer.php'; ?>

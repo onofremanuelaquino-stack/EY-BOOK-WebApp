@@ -11,7 +11,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     check_csrf();
     $start = $_POST['start_date'] ?? ''; $end = $_POST['end_date'] ?? '';
     $s = DateTime::createFromFormat('Y-m-d', $start); $en = DateTime::createFromFormat('Y-m-d', $end);
-    if (!$s || !$en || $s > $en || $s < new DateTime('today')) {
+    if ($cam['stock'] < 1) {
+        $error = 'This item is not available for rent right now.';
+    } elseif (!$s || !$en || $s > $en || $s < new DateTime('today')) {
         $error = 'Please choose valid dates (start today or later, end after start).';
     } else {
         // Check availability: overlapping active rentals must be fewer than stock
@@ -30,26 +32,38 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $pageTitle = $cam['brand'] . ' ' . $cam['model'];
 require __DIR__ . '/../includes/header.php';
 ?>
+<a class="back" href="<?= base_url('index.php') ?>">← All gear</a>
 <article class="detail">
   <div class="thumb big">
-    <?= $cam['image'] ? '<img src="' . e(base_url('assets/img/' . $cam['image'])) . '" alt="">' : '<span class="ph">' . e($cam['brand']) . '</span>' ?>
+    <?= camera_img($cam) ?>
   </div>
-  <div>
+  <div class="detail-info">
     <span class="tag"><?= e($cam['category']) ?></span>
     <h1><?= e($cam['brand'] . ' ' . $cam['model']) ?></h1>
     <p><?= e($cam['description']) ?></p>
-    <p><strong>₱<?= number_format($cam['daily_rate'], 2) ?></strong> per day · <?= (int)$cam['stock'] ?> unit(s)</p>
-    <?php if ($error): ?><p class="alert"><?= e($error) ?></p><?php endif; ?>
-    <?php if (is_logged_in()): ?>
-      <form method="post" class="form" id="rent-form" data-rate="<?= e($cam['daily_rate']) ?>">
+    <div class="facts">
+      <div><span>Price</span><strong>₱<?= number_format($cam['daily_rate'], 0) ?><small>/day</small></strong></div>
+      <div><span>Units</span><strong><?= (int)$cam['stock'] ?></strong></div>
+      <div><span>Category</span><strong><?= e($cam['category']) ?></strong></div>
+    </div>
+    <?php if ($error): ?><p class="alert" role="alert"><?= e($error) ?></p><?php endif; ?>
+    <?php if ($cam['stock'] < 1): ?>
+      <p class="alert" role="alert">This item is not available for rent right now.</p>
+    <?php elseif (is_logged_in()): ?>
+      <form method="post" class="form panel" id="rent-form" data-rate="<?= e($cam['daily_rate']) ?>">
         <input type="hidden" name="csrf" value="<?= csrf_token() ?>">
+        <h3>Book this item</h3>
+        <div class="two">
         <label>Start date <input type="date" name="start_date" min="<?= date('Y-m-d') ?>" required></label>
         <label>End date <input type="date" name="end_date" min="<?= date('Y-m-d') ?>" required></label>
-        <p id="rent-total"></p>
-        <button class="btn">Request rental</button>
+        </div>
+        <p id="rent-total" aria-live="polite"></p>
+        <?php if (is_admin()): ?><p><a href="<?= base_url('pages/admin-cameras.php?edit=' . $cam['id']) ?>#camera-form">Edit this camera</a></p><?php endif; ?>
+        <button class="btn block">Request rental</button>
+        <p class="fine">You'll pay at pickup. Requests stay pending until our staff approves them.</p>
       </form>
     <?php else: ?>
-      <a class="btn" href="<?= base_url('pages/login.php') ?>">Log in to rent</a>
+      <div class="panel"><p>Log in or create an account to book this item.</p><a class="btn" href="<?= base_url('pages/login.php') ?>">Log in to rent</a></div>
     <?php endif; ?>
   </div>
 </article>

@@ -2,6 +2,7 @@
 // AI rental assistant: answers questions and recommends gear from the live catalog using Google Gemini.
 require __DIR__ . '/../includes/auth.php';
 header('Content-Type: application/json');
+if (!is_logged_in()) { http_response_code(401); echo json_encode(['reply' => 'Please log in to use the assistant.']); exit; }
 
 $aiConfig = __DIR__ . '/../config/ai.php';
 if (!file_exists($aiConfig)) { echo json_encode(['reply' => 'AI is not configured yet. Copy config/ai.example.php to config/ai.php and add your API key.']); exit; }
