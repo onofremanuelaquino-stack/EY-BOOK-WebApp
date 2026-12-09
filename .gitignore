@@ -15,3 +15,5 @@ Thumbs.db
 
 # composer, if you use it later
 vendor/
+# Claude Code local skills/settings
+.claude/
