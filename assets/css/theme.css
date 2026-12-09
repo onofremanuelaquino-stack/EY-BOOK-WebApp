@@ -1,0 +1,162 @@
+/* EyBook theme. Loaded AFTER Bootstrap, so these override it.
+   Don't edit Bootstrap's files; change things here. */
+
+:root {
+  --ey-maroon:       #6a0000;
+  --ey-maroon-dark:  #4d0000;
+  --ey-maroon-soft:  #d9a3a8;
+  --ey-pink-bg:      #fdeff0;
+  --ey-card:         #ffffff;
+  --ey-text:         #2b2020;
+  --ey-muted:        #8a7b7b;
+  --ey-ok:           #1fa35b;
+  --ey-warn:         #f08a1c;
+  --ey-danger:       #c62828;
+
+  /* Bootstrap overrides */
+  --bs-primary:        var(--ey-maroon);
+  --bs-primary-rgb:    106, 0, 0;
+  --bs-link-color:     var(--ey-maroon);
+  --bs-link-hover-color: var(--ey-maroon-dark);
+  --bs-body-color:     var(--ey-text);
+  --bs-border-radius:  .9rem;
+}
+
+html, body { min-height: 100%; }
+
+body {
+  background: linear-gradient(180deg, #ffffff 0%, var(--ey-pink-bg) 100%) fixed;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* ---- Mobile-style container, centered on desktop ---- */
+.app-container {
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100vh;
+  padding: 1rem 1rem 1.5rem;
+}
+body.has-nav .app-container { padding-bottom: 6rem; } /* room for the bottom nav */
+
+/* ---- Buttons ---- */
+.btn-primary {
+  --bs-btn-bg: var(--ey-maroon);
+  --bs-btn-border-color: var(--ey-maroon);
+  --bs-btn-hover-bg: var(--ey-maroon-dark);
+  --bs-btn-hover-border-color: var(--ey-maroon-dark);
+  --bs-btn-active-bg: var(--ey-maroon-dark);
+  --bs-btn-active-border-color: var(--ey-maroon-dark);
+  --bs-btn-disabled-bg: var(--ey-maroon-soft);
+  --bs-btn-disabled-border-color: var(--ey-maroon-soft);
+  border-radius: 999px;
+  font-weight: 600;
+  padding: .6rem 1.4rem;
+}
+.btn-outline-primary {
+  --bs-btn-color: var(--ey-maroon);
+  --bs-btn-border-color: var(--ey-maroon);
+  --bs-btn-hover-bg: var(--ey-maroon);
+  --bs-btn-hover-border-color: var(--ey-maroon);
+  --bs-btn-active-bg: var(--ey-maroon);
+  border-radius: 999px;
+}
+
+/* ---- Forms ---- */
+.form-control, .form-select {
+  background: #ececf0;
+  border: 1px solid transparent;
+  border-radius: .8rem;
+  padding: .7rem 1rem;
+}
+.form-control:focus, .form-select:focus {
+  background: #fff;
+  border-color: var(--ey-maroon);
+  box-shadow: 0 0 0 .2rem rgba(106, 0, 0, .15);
+}
+
+/* ---- Cards ---- */
+.ey-card {
+  background: var(--ey-card);
+  border-radius: 1rem;
+  box-shadow: 0 2px 10px rgba(106, 0, 0, .08);
+  padding: 1rem;
+  margin-bottom: .9rem;
+}
+
+/* ---- Page headings ---- */
+.page-title {
+  color: var(--ey-maroon);
+  font-weight: 800;
+  letter-spacing: -.02em;
+}
+
+/* Maroon hero block used on Sign Up / Verify screens */
+.hero-maroon {
+  background: var(--ey-maroon);
+  color: #fff;
+  margin: -1rem -1rem 0;
+  padding: 1.5rem 1.25rem 3rem;
+  border-radius: 0 0 0 0;
+}
+.sheet {                      /* white rounded panel that overlaps the hero */
+  background: #fbfbfe;
+  border-radius: 1.75rem 1.75rem 0 0;
+  margin: -1.75rem -1rem 0;
+  padding: 1.5rem 1.25rem;
+}
+
+/* ---- Status badges (booking status) ---- */
+.badge-status { font-size: .7rem; text-transform: uppercase; letter-spacing: .04em; }
+.status-pending   { background: var(--ey-warn);   color: #fff; }
+.status-approved,
+.status-active    { background: var(--ey-ok);     color: #fff; }
+.status-overdue   { background: var(--ey-danger); color: #fff; }
+.status-returned  { background: #6c757d;          color: #fff; }
+.status-completed { background: var(--ey-maroon); color: #fff; }
+.status-cancelled,
+.status-rejected  { background: #adb5bd;          color: #fff; }
+
+/* ---- Rental countdown ---- */
+.countdown {
+  font-variant-numeric: tabular-nums;
+  font-size: 1.4rem;
+  font-weight: 700;
+  text-align: center;
+  background: #f1eaea;
+  border-radius: .7rem;
+  padding: .5rem;
+}
+.countdown.warn    { color: var(--ey-warn); }
+.countdown.overdue { color: var(--ey-danger); }
+
+/* ---- Calendar day states (use on your date cells) ---- */
+.cal-day            { border-radius: 50%; width: 2.2rem; height: 2.2rem; line-height: 2.2rem; text-align: center; }
+.cal-day.today      { border: 1px solid var(--ey-muted); }
+.cal-day.reserved   { color: var(--ey-danger); text-decoration: line-through; pointer-events: none; }
+.cal-day.selected   { background: var(--ey-maroon); color: #fff; }
+
+/* ---- Floating bottom nav ---- */
+.bottom-nav {
+  position: fixed;
+  left: 50%;
+  bottom: calc(.9rem + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  width: min(448px, calc(100% - 2rem));
+  display: flex;
+  justify-content: space-around;
+  background: var(--ey-maroon);
+  border-radius: 999px;
+  padding: .45rem .5rem;
+  z-index: 1030;
+  box-shadow: 0 6px 20px rgba(106, 0, 0, .35);
+}
+.bottom-nav__item {
+  color: #fff;
+  font-size: 1.35rem;
+  width: 3rem; height: 3rem;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%;
+  text-decoration: none;
+  opacity: .8;
+}
+.bottom-nav__item.active { background: #fff; color: var(--ey-maroon); opacity: 1; }

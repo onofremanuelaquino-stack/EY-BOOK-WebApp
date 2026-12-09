@@ -1,7 +1,7 @@
 <?php
 // Copy this file to db.php and fill in your own local values.
 $host = 'localhost';
-$db   = 'your_database_name';
+$db   = 'eybook';
 $user = 'root';
 $pass = '';          // XAMPP default is empty
 $charset = 'utf8mb4';
