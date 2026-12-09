@@ -1,7 +1,7 @@
 <?php
 // Copy this file to db.php and fill in your own local values.
 $host = 'localhost';
-$db   = 'eybook';
+$db   = 'camera_rental';
 $user = 'root';
 $pass = '';          // XAMPP default is empty
 $charset = 'utf8mb4';

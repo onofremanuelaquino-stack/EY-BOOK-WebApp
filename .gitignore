@@ -1,5 +1,6 @@
 # real credentials, never commit
 config/db.php
+config/ai.php
 .env
 
 # uploads (users' files)
@@ -14,3 +15,5 @@ Thumbs.db
 
 # composer, if you use it later
 vendor/
+# Claude Code local skills/settings
+.claude/

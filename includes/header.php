@@ -1,42 +1,29 @@
-<?php
-// Usage at the top of any page:
-//
-//   <?php
-//   $pageTitle = 'Select Date';     // browser tab title
-//   $navActive = 'home';            // which bottom-nav icon is highlighted
-//   $showNav   = true;              // false for login/signup pages
-//   require_once __DIR__ . '/../includes/header.php';
-//   ?>
-//   ...your page HTML...
-//   <?php require_once __DIR__ . '/../includes/footer.php'; ?>
-//
-// For pages inside pages/admin/ use '/../../includes/header.php'.
-
-require_once __DIR__ . '/auth.php';
-
-$pageTitle = $pageTitle ?? APP_NAME;
-$navActive = $navActive ?? '';
-$showNav   = $showNav ?? true;
-$bodyClass = $bodyClass ?? '';
-?>
-<!DOCTYPE html>
+<?php require_once __DIR__ . '/auth.php'; $u = current_user(); $here = basename($_SERVER['SCRIPT_NAME']);
+function nav_on($files) { global $here; return in_array($here, (array)$files, true) ? ' class="on"' : ''; } ?>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title><?= e($pageTitle) ?> | <?= e(APP_NAME) ?></title>
-  <meta name="theme-color" content="#6a0000">
-
-  <!-- Bootstrap 5 + Bootstrap Icons (CDN) -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-
-  <!-- Our theme (overrides Bootstrap colors) -->
-  <link href="<?= url('assets/css/theme.css') ?>" rel="stylesheet">
-
-  <!-- PWA (edge computing feature): uncomment once manifest.json exists -->
-  <!-- <link rel="manifest" href="<?= url('manifest.json') ?>"> -->
+  <title><?= e($pageTitle ?? 'EyBook — Camera Rental') ?></title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="<?= base_url('assets/css/styles.css') ?>?v=<?= filemtime(__DIR__ . '/../assets/css/styles.css') ?>">
 </head>
-<body class="<?= e($bodyClass) ?><?= $showNav ? ' has-nav' : '' ?>">
-<main class="app-container">
-<?= flash_render() ?>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <a class="brand" href="<?= base_url('index.php') ?>"><img class="logo" src="<?= base_url('assets/img/eycam_logo.png') ?>" alt="" width="38" height="38"> EyBook</a>
+  <nav>
+    <a<?= nav_on(['index.php', 'camera.php']) ?> href="<?= base_url('index.php') ?>">Cameras</a>
+    <?php if ($u): ?>
+      <a<?= nav_on('my-rentals.php') ?> href="<?= base_url('pages/my-rentals.php') ?>">My Rentals</a>
+      <?php if (($u['role'] ?? '') === 'admin'): ?><a<?= nav_on(['admin.php', 'admin-cameras.php', 'admin-users.php']) ?> href="<?= base_url('pages/admin.php') ?>">Admin</a><?php endif; ?>
+      <span class="who"><?= e($u['name']) ?></span>
+      <a class="btn small" href="<?= base_url('pages/logout.php') ?>">Log out</a>
+    <?php else: ?>
+      <a<?= nav_on('login.php') ?> href="<?= base_url('pages/login.php') ?>">Log in</a>
+      <a class="btn" href="<?= base_url('pages/register.php') ?>">Sign up</a>
+    <?php endif; ?>
+  </nav>
+</header>
+<main class="container" id="main" tabindex="-1">
