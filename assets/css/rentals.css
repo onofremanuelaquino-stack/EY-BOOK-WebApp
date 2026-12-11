@@ -1,0 +1,21 @@
+/* Extra styles for the rental lifecycle pages (my-rentals.php, admin.php).
+   Loaded by those pages themselves, so styles.css stays untouched. */
+.status.overdue          { background: #c62828; color: #fff; }
+.status.return_requested { background: #6c4bd1; color: #fff; }
+.status.rejected         { background: #8a7b7b; color: #fff; }
+
+.rental { margin-bottom: 1rem; }
+.rental header { display: flex; justify-content: space-between; align-items: flex-start; gap: .75rem; flex-wrap: wrap; }
+.rental h3 { margin: 0; }
+.rental .meta { margin: .35rem 0; }
+.rental form.inline { display: inline-flex; gap: .4rem; align-items: center; margin: .25rem .4rem .25rem 0; flex-wrap: wrap; }
+.rental form.inline select, .rental form.inline input { width: auto; }
+
+.countdown { font-variant-numeric: tabular-nums; font-size: 1.7rem; font-weight: 700; text-align: center;
+             padding: .55rem; border-radius: .8rem; background: rgba(127,127,127,.14); margin: .6rem 0; }
+.countdown small { display: block; font-size: .7rem; font-weight: 600; letter-spacing: .06em; opacity: .7; }
+.countdown.warn { color: #f08a1c; }
+.countdown.over { color: #e5484d; }
+
+.stars { color: #f5a623; letter-spacing: .1em; }
+.reason { width: 9rem; }
