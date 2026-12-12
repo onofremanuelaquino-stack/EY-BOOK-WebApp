@@ -16,3 +16,7 @@ Thumbs.db
 vendor/
 # Claude Code local skills/settings
 .claude/
+
+# API keys must NOT go to GitHub: Google auto-revokes Gemini keys it finds there.
+# Share config/ai.php privately with teammates instead.
+config/ai.php
