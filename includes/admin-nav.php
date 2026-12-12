@@ -18,6 +18,8 @@ $adminTabs = [
     <a class="<?= $tab === $file ? 'on' : '' ?>"<?= $tab === $file ? ' aria-current="page"' : '' ?> href="<?= base_url('pages/' . $file . '.php') ?>"><?= $icon ?><?= $label ?></a>
   <?php endforeach; ?>
 </nav>
+<script>(function(){var t=document.querySelector('.tabs a.on');if(t&&t.scrollIntoView){t.scrollIntoView({block:'nearest',inline:'center'});window.scrollTo(0,0);}})();</script>
+
 <?php if ($f = flash()): ?>
   <p class="<?= $f[0] === 'error' ? 'alert' : 'success' ?>" role="<?= $f[0] === 'error' ? 'alert' : 'status' ?>"><?= e($f[1]) ?></p>
 <?php endif; ?>
