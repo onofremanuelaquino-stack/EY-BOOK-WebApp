@@ -371,3 +371,12 @@ CREATE TABLE IF NOT EXISTS login_attempts (
   INDEX (ip, attempted_at),
   INDEX (email, attempted_at)
 );
+
+-- =====================================================
+-- SHARED TEST ACCOUNTS (for the team; delete before going live)
+--   Admin:    admin@admin.com       / admin12345
+--   Customer: eybook.app@gmail.com  / x12345678   (ID already verified, receives real emails)
+-- =====================================================
+INSERT IGNORE INTO users (name, email, phone, password_hash, role, id_status) VALUES
+('Admin', 'admin@admin.com', '09000000000', '$2y$10$WhPfmT7HVly8rNLW8uBHJOkyhP6kf91KfFO7prnktS9h6Fd50sD/G', 'admin', 'verified'),
+('EyBook Test', 'eybook.app@gmail.com', '09123456789', '$2y$10$/.wkrJSLN5tkneidrEsCUeu4dpp56cJObYWJzUoj1dwghQN40stdC', 'customer', 'verified');

@@ -1,7 +1,4 @@
-# real credentials, never commit
-config/db.php
-config/ai.php
-config/mail.php
+# config files ARE committed (private repo). Make the repo public = remove them first!
 .env
 
 # uploads (users' files)
