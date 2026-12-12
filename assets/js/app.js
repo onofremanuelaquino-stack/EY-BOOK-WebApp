@@ -41,22 +41,34 @@
     add(text, 'user');
     history.push({ role: 'user', content: text });
     const typing = add('Thinking…', 'bot typing');
+    let res;
     try {
-      const res = await fetch(window.AI_ENDPOINT, {
+      res = await fetch(window.AI_ENDPOINT, {
         method: 'POST',
+        credentials: 'same-origin',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ messages: history }),
       });
-      const data = await res.json();
+    } catch (err) {
       typing.remove();
+      history.pop();
+      add('Could not reach the server. Check your internet connection and try again.', 'bot');
+      return;
+    }
+    const raw = await res.text();
+    typing.remove();
+    let data = null;
+    try { data = JSON.parse(raw); } catch { /* not JSON: the host sent an error or security page */ }
+    if (data && typeof data.reply === 'string') {
       add(data.reply, 'bot');
       if (res.ok) history.push({ role: 'assistant', content: data.reply });
       else history.pop();
       save();
-    } catch {
-      typing.remove();
+    } else {
       history.pop();
-      add('Network error. Please try again.', 'bot');
+      const hint = raw.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 140);
+      console.error('AI endpoint returned non-JSON', res.status, raw);
+      add('The server answered with an error (HTTP ' + res.status + ')' + (hint ? ': "' + hint + '"' : '') + '. Please try again.', 'bot');
     }
   };
 })();

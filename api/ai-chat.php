@@ -2,6 +2,20 @@
 // AI rental assistant: answers questions and recommends gear from the live catalog using Google Gemini.
 require __DIR__ . '/../includes/auth.php';
 header('Content-Type: application/json; charset=utf-8');
+// Any PHP crash below still answers in JSON, so the chat can show what went wrong
+ini_set('display_errors', '0');
+register_shutdown_function(function () {
+    $err = error_get_last();
+    if ($err && in_array($err['type'], [E_ERROR, E_PARSE, E_CORE_ERROR, E_COMPILE_ERROR], true)) {
+        if (!headers_sent()) { http_response_code(500); header('Content-Type: application/json; charset=utf-8'); }
+        echo json_encode(['reply' => 'AI server error: ' . $err['message'] . ' (line ' . $err['line'] . ')']);
+    }
+});
+if (!function_exists('curl_init')) {
+    http_response_code(500);
+    echo json_encode(['reply' => 'AI server error: the PHP cURL extension is disabled on this host.']);
+    exit;
+}
 
 if (!is_logged_in()) {
     http_response_code(401);
@@ -167,6 +181,13 @@ $reply = trim(implode('', array_map(fn($p) => $p['text'] ?? '', $parts)));
 if ($code === 429) {
     http_response_code(429);
     echo json_encode(['reply' => 'The free AI limit was reached. Please try again in a minute.']);
+    exit;
+}
+
+if ($code === 400 || $code === 401 || $code === 403) {
+    error_log('Gemini key/config error ' . $code . ': ' . $res);
+    http_response_code(502);
+    echo json_encode(['reply' => 'The AI key was rejected by Google (error ' . $code . '). The site owner needs to put a new Gemini API key in config/ai.php.']);
     exit;
 }
 
