@@ -160,3 +160,31 @@ body.has-nav .app-container { padding-bottom: 6rem; } /* room for the bottom nav
   opacity: .8;
 }
 .bottom-nav__item.active { background: #fff; color: var(--ey-maroon); opacity: 1; }
+.app-container {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100dvh;
+  padding: 1rem 1rem 1.75rem;
+}
+
+@media (min-width: 768px) {
+  .app-container {
+    max-width: min(960px, 100%);
+    padding: 1.5rem 2rem 3rem;
+  }
+
+  body.has-nav .app-container {
+    padding-bottom: 3rem;
+  }
+
+  .bottom-nav {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  body.has-nav .ai-toggle {
+    bottom: calc(5.2rem + env(safe-area-inset-bottom, 0px));
+  }
+}
