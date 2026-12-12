@@ -1930,3 +1930,9 @@ input[type=file] {
   .nav .menu-who { display: none; }
   .nav .count { background: #fff; }
 }
+
+/* Desktop: Log in / Sign up for guests, inline at the end of the header.
+   Keep this LAST in the file: earlier ".drawer-foot { display: none }" rules hide it otherwise. */
+@media (min-width: 901px) {
+  .nav .drawer-foot { display: flex; align-items: center; gap: 14px; margin-left: 6px; padding-left: 18px; border-left: 1px solid rgba(255,255,255,.25); }
+}
