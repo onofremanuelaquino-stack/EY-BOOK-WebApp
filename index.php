@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/includes/auth.php';
+require_login();   // the whole site is for members: log in or sign up first
 $pageTitle = 'EyBook — Rent Cameras & Gear';
 require __DIR__ . '/includes/header.php';
 
