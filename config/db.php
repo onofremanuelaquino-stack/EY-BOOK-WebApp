@@ -11,7 +11,7 @@ if ($isLocal) {
     $host = 'sql111.infinityfree.com';
     $db   = 'if0_43679233_eybook';
     $user = 'if0_43679233';
-    $pass = 'PASTE-PASSWORD-HERE';   // InfinityFree account page > MySQL Details > Password (Show)
+    $pass = '5FiJAjPFXp';
 }
 $charset = 'utf8mb4';
 
