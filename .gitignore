@@ -1,11 +1,10 @@
-# real credentials, never commit
-config/db.php
-config/ai.php
+# config files ARE committed (private repo). Make the repo public = remove them first!
 .env
 
 # uploads (users' files)
 uploads/*
 !uploads/.gitkeep
+!uploads/.htaccess
 
 # editor and OS junk
 .vscode/

@@ -1,4 +1,23 @@
 <script>
+// Header dropdowns (Admin, account): click to open, click outside / Escape to close
+(function () {
+  const menus = document.querySelectorAll('.nav .menu');
+  function closeAll(except) {
+    menus.forEach(function (m) { if (m !== except) { m.classList.remove('open'); m.querySelector('.menu-btn').setAttribute('aria-expanded', 'false'); } });
+  }
+  menus.forEach(function (m) {
+    const btn = m.querySelector('.menu-btn');
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      const open = !m.classList.contains('open');
+      closeAll(m); m.classList.toggle('open', open); btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+  document.addEventListener('click', function (e) { if (!e.target.closest('.nav .menu')) closeAll(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAll(); });
+})();
+</script>
+<script>
 (function () {
   var burger = document.getElementById('nav-burger');
   var closeBtn = document.getElementById('drawer-close');

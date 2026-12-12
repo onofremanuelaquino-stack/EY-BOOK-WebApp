@@ -37,15 +37,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } elseif (mb_strlen($body) > 2000) {
         $error = 'Message is too long (max 2,000 characters).';
     } else {
-        $uCheck = $pdo->prepare('SELECT id, name FROM users WHERE id = ?');
+        $uCheck = $pdo->prepare('SELECT id, name, role FROM users WHERE id = ?');
         $uCheck->execute([$targetId]);
         $recipient = $uCheck->fetch();
         if (!$recipient) {
             $error = 'Recipient not found.';
+        } elseif (!$isAdmin && $recipient['role'] !== 'admin') {
+            $error = 'You can only message the EyBook team.';   // stops customer-to-customer messages
         } else {
             if ($rId !== null) {
-                $rCheck = $pdo->prepare('SELECT id FROM rentals WHERE id = ?');
-                $rCheck->execute([$rId]);
+                // The linked rental must belong to the customer in this conversation
+                $rCheck = $pdo->prepare('SELECT id FROM rentals WHERE id = ? AND user_id = ?');
+                $rCheck->execute([$rId, $isAdmin ? $targetId : $myId]);
                 if (!$rCheck->fetchColumn()) $rId = null;
             }
             $pdo->prepare('INSERT INTO messages (rental_id, sender_id, receiver_id, body) VALUES (?,?,?,?)')

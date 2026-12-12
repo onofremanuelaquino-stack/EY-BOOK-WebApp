@@ -45,29 +45,34 @@ $isAdmin = (($u['role'] ?? '') === 'admin');
       <button type="button" class="drawer-close" id="drawer-close" aria-label="Close menu">&times;</button>
     </div>
 
-    <a<?= nav_on(['index.php', 'camera.php']) ?> href="<?= base_url('index.php') ?>">Cameras</a>
-    <a<?= nav_on('calendar.php') ?> href="<?= base_url('pages/calendar.php') ?>">Availability</a>
-
     <?php if ($u): ?>
-      <a<?= nav_on('my-rentals.php') ?> href="<?= base_url('pages/my-rentals.php') ?>">My Rentals</a>
+      <a<?= nav_on(['index.php', 'camera.php']) ?> href="<?= base_url('index.php') ?>">Cameras</a>
+      <a<?= nav_on('calendar.php') ?> href="<?= base_url('pages/calendar.php') ?>">Availability</a>
+      <?php if (!$isAdmin): ?><a<?= nav_on('my-rentals.php') ?> href="<?= base_url('pages/my-rentals.php') ?>">My Rentals</a><?php endif; ?>
       <a<?= nav_on('messages.php') ?> href="<?= base_url('pages/messages.php') ?>">Messages</a>
-      <a<?= nav_on('notifications.php') ?> href="<?= base_url('pages/notifications.php') ?>">Notifications<?= $unreadNotifs > 0 ? ' (' . $unreadNotifs . ')' : '' ?></a>
-      <a<?= nav_on('settings.php') ?> href="<?= base_url('pages/settings.php') ?>">Settings</a>
+      <a<?= nav_on('notifications.php') ?> href="<?= base_url('pages/notifications.php') ?>">Notifications<?php if ($unreadNotifs > 0): ?> <span class="count" aria-label="<?= $unreadNotifs ?> unread"><?= $unreadNotifs ?></span><?php endif; ?></a>
 
-      <?php if ($isAdmin): ?>
-        <div class="drawer-sep">Admin</div>
-        <a<?= nav_on('admin-dashboard.php') ?> href="<?= base_url('pages/admin-dashboard.php') ?>">Dashboard</a>
-        <a<?= nav_on('admin.php') ?> href="<?= base_url('pages/admin.php') ?>">Manage Rentals</a>
-        <a<?= nav_on('admin-cameras.php') ?> href="<?= base_url('pages/admin-cameras.php') ?>">Manage Cameras</a>
-        <a<?= nav_on('admin-users.php') ?> href="<?= base_url('pages/admin-users.php') ?>">Manage Users</a>
-        <a<?= nav_on('admin-ids.php') ?> href="<?= base_url('pages/admin-ids.php') ?>">ID Verifications</a>
-        <a<?= nav_on('admin-calendar.php') ?> href="<?= base_url('pages/admin-calendar.php') ?>">Schedule</a>
-        <a<?= nav_on('admin-rules.php') ?> href="<?= base_url('pages/admin-rules.php') ?>">Rental Rules</a>
+      <?php if ($isAdmin):
+        $adminPages = ['admin-dashboard.php' => 'Dashboard', 'admin.php' => 'Manage Rentals', 'admin-cameras.php' => 'Manage Cameras',
+                       'admin-users.php' => 'Manage Users', 'admin-ids.php' => 'ID Verifications', 'admin-calendar.php' => 'Schedule', 'admin-rules.php' => 'Rental Rules']; ?>
+        <div class="menu<?= isset($adminPages[$here]) ? ' on' : '' ?>" data-label="Admin">
+          <button type="button" class="menu-btn" aria-expanded="false" aria-haspopup="true">Admin <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="menu-list">
+            <?php foreach ($adminPages as $file => $label): ?>
+              <a<?= nav_on($file) ?> href="<?= base_url('pages/' . $file) ?>"><?= $label ?></a>
+            <?php endforeach; ?>
+          </div>
+        </div>
       <?php endif; ?>
 
-      <div class="drawer-foot">
-        <span class="who"><?= e($u['name']) ?></span>
-        <a class="btn small" href="<?= base_url('pages/logout.php') ?>">Log out</a>
+      <div class="menu account<?= ($here === 'settings.php' || ($isAdmin && $here === 'my-rentals.php')) ? ' on' : '' ?>" data-label="Account">
+        <button type="button" class="menu-btn" aria-expanded="false" aria-haspopup="true"><span class="avatar-sm" aria-hidden="true"><?= e(strtoupper(mb_substr($u['name'], 0, 1))) ?></span><?= e(explode(' ', $u['name'])[0]) ?> <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="menu-list">
+          <span class="menu-who"><?= e($u['name']) ?></span>
+          <?php if ($isAdmin): ?><a<?= nav_on('my-rentals.php') ?> href="<?= base_url('pages/my-rentals.php') ?>">My Rentals</a><?php endif; ?>
+          <a<?= nav_on('settings.php') ?> href="<?= base_url('pages/settings.php') ?>">Settings</a>
+          <a class="logout" href="<?= base_url('pages/logout.php') ?>">Log out</a>
+        </div>
       </div>
     <?php else: ?>
       <div class="drawer-foot">

@@ -7,7 +7,7 @@ $user = null;
 
 if ($token !== '') {
     $st = $pdo->prepare('SELECT id, email, reset_expires FROM users WHERE reset_token = ? LIMIT 1');
-    $st->execute([$token]);
+    $st->execute([hash('sha256', $token)]);   // only the hash is stored
     $user = $st->fetch() ?: null;
     if (!$user || !$user['reset_expires'] || strtotime($user['reset_expires']) < time()) {
         $error = 'This reset link is invalid or has expired.';

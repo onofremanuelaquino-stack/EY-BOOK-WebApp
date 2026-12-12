@@ -361,3 +361,22 @@ INSERT INTO settings (setting_key, setting_value) VALUES
 --   SELECT rate_per_day FROM camera_rates
 --   WHERE camera_id = :camera AND min_days <= :n AND (max_days IS NULL OR max_days >= :n)
 --   LIMIT 1;      -- no row? use cameras.daily_rate
+
+-- Failed logins, for the brute-force lock on pages/login.php (also auto-created by that page)
+CREATE TABLE IF NOT EXISTS login_attempts (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  email VARCHAR(190) NOT NULL,
+  ip VARCHAR(45) NOT NULL,
+  attempted_at DATETIME NOT NULL,
+  INDEX (ip, attempted_at),
+  INDEX (email, attempted_at)
+);
+
+-- =====================================================
+-- SHARED TEST ACCOUNTS (for the team; delete before going live)
+--   Admin:    admin@admin.com       / admin12345
+--   Customer: eybook.app@gmail.com  / x12345678   (ID already verified, receives real emails)
+-- =====================================================
+INSERT IGNORE INTO users (name, email, phone, password_hash, role, id_status) VALUES
+('Admin', 'admin@admin.com', '09000000000', '$2y$10$WhPfmT7HVly8rNLW8uBHJOkyhP6kf91KfFO7prnktS9h6Fd50sD/G', 'admin', 'verified'),
+('EyBook Test', 'eybook.app@gmail.com', '09123456789', '$2y$10$/.wkrJSLN5tkneidrEsCUeu4dpp56cJObYWJzUoj1dwghQN40stdC', 'customer', 'verified');
