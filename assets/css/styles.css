@@ -634,6 +634,11 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: non
 .drawer-foot {
   display: none;
 }
+/* Desktop: the account links (Log in / Sign up / name + Log out) sit inline at the end of the header */
+@media (min-width: 901px) {
+  .drawer-foot { display: flex; align-items: center; gap: 14px; margin-left: 6px; padding-left: 18px; border-left: 1px solid rgba(255,255,255,.25); }
+  .drawer-foot .who { display: inline; }
+}
 
 .nav-backdrop {
   position: fixed;
