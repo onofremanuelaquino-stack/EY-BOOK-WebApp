@@ -37,7 +37,9 @@ function csrf_token() {
     return $_SESSION['csrf'];
 }
 function check_csrf() {
-    if (!hash_equals($_SESSION['csrf'] ?? '', $_POST['csrf'] ?? '')) { http_response_code(400); die('Invalid request.'); }
+    // Both must exist: an empty session token must never "match" an empty posted one
+    $sess = $_SESSION['csrf'] ?? ''; $sent = $_POST['csrf'] ?? '';
+    if ($sess === '' || !is_string($sent) || !hash_equals($sess, $sent)) { http_response_code(400); die('Invalid request.'); }
 }
 
 /* =====================================================
