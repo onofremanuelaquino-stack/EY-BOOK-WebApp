@@ -29,6 +29,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (!$v) {
             $pdo->rollBack();
             flash('ID submission not found.', 'error');
+        } elseif ($v['status'] !== 'pending') {
+            $pdo->rollBack();
+            flash('This ID was already reviewed.', 'error');   // stops an old submission overriding a newer decision
         } else {
             $userStatus = $decision === 'approved' ? 'verified' : 'rejected';
 

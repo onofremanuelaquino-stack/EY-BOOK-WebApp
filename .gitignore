@@ -1,11 +1,13 @@
 # real credentials, never commit
 config/db.php
 config/ai.php
+config/mail.php
 .env
 
 # uploads (users' files)
 uploads/*
 !uploads/.gitkeep
+!uploads/.htaccess
 
 # editor and OS junk
 .vscode/

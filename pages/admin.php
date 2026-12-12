@@ -12,6 +12,22 @@ $next = [
     'return_requested' => ['returned' => 'Confirm return'],
 ];
 $STATUSES = ['pending', 'approved', 'out', 'overdue', 'return_requested', 'returned', 'cancelled', 'rejected'];
+// True if this rental still fits in the camera's stock, counting every other rental that holds a unit
+function units_free_for(PDO $pdo, array $r) {
+    $st = $pdo->prepare('SELECT stock FROM cameras WHERE id = ? FOR UPDATE');
+    $st->execute([$r['camera_id']]);
+    $stock = (int)$st->fetchColumn();
+    $holds = "'" . implode("','", ACTIVE_HOLD_STATUSES) . "'";
+    $o = $pdo->prepare("SELECT start_date, end_date, qty FROM rentals WHERE camera_id = ? AND id <> ? AND status IN ($holds) AND start_date <= ? AND end_date >= ?");
+    $o->execute([$r['camera_id'], $r['id'], $r['end_date'], $r['start_date']]);
+    $others = $o->fetchAll();
+    for ($d = strtotime($r['start_date']); $d <= strtotime($r['end_date']); $d += 86400) {
+        $day = date('Y-m-d', $d); $used = (int)$r['qty'];
+        foreach ($others as $x) if ($x['start_date'] <= $day && $x['end_date'] >= $day) $used += (int)$x['qty'];
+        if ($used > $stock) return false;
+    }
+    return true;
+}
 $PAY_NEXT = ['unpaid' => ['downpayment_paid', 'Mark downpayment received'], 'downpayment_paid' => ['paid', 'Mark fully paid']];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -48,6 +64,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             flash('That change is not allowed.', 'error');
         } elseif ($status === 'rejected' && $remarks === '') {
             flash('Add a short reason so the customer knows why.', 'error');
+        } elseif (in_array($status, ['approved', 'out'], true) && !units_free_for($pdo, $r)) {
+            flash("Not enough units for rental #$id on those dates (stock may have changed). Reject it or raise the stock first.", 'error');
         } else {
             $sets = ['status = ?']; $args = [$status];
             if ($status === 'rejected')  { $sets[] = 'admin_remarks = ?'; $args[] = $remarks; }

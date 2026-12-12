@@ -361,3 +361,13 @@ INSERT INTO settings (setting_key, setting_value) VALUES
 --   SELECT rate_per_day FROM camera_rates
 --   WHERE camera_id = :camera AND min_days <= :n AND (max_days IS NULL OR max_days >= :n)
 --   LIMIT 1;      -- no row? use cameras.daily_rate
+
+-- Failed logins, for the brute-force lock on pages/login.php (also auto-created by that page)
+CREATE TABLE IF NOT EXISTS login_attempts (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  email VARCHAR(190) NOT NULL,
+  ip VARCHAR(45) NOT NULL,
+  attempted_at DATETIME NOT NULL,
+  INDEX (ip, attempted_at),
+  INDEX (email, attempted_at)
+);
