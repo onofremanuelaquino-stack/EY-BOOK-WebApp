@@ -1936,3 +1936,9 @@ input[type=file] {
 @media (min-width: 901px) {
   .nav .drawer-foot { display: flex; align-items: center; gap: 14px; margin-left: 6px; padding-left: 18px; border-left: 1px solid rgba(255,255,255,.25); }
 }
+
+/* Admin cameras/rentals: on tablet and phone the side form must scroll with the page.
+   (Sticky there made the list's photos slide over the form.) Keep near the end of the file. */
+@media (max-width: 900px) {
+  .admin-grid > form { position: static; top: auto; }
+}
