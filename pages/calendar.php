@@ -1,6 +1,5 @@
 <?php
 require __DIR__ . '/../includes/auth.php';
-require_login();
 
 $cams = $pdo->query("SELECT id, brand, model, category, stock FROM cameras WHERE COALESCE(is_active, 1) = 1 ORDER BY brand, model")->fetchAll();
 $camId = (int)($_GET['camera_id'] ?? ($cams[0]['id'] ?? 0));

@@ -1,6 +1,5 @@
 <?php
 require __DIR__ . '/../includes/auth.php';
-require_login();
 $stmt = $pdo->prepare('SELECT * FROM cameras WHERE id = ?');
 $stmt->execute([(int)($_GET['id'] ?? 0)]);
 $cam = $stmt->fetch();

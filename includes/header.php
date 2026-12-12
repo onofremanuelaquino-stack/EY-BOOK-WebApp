@@ -45,9 +45,9 @@ $isAdmin = (($u['role'] ?? '') === 'admin');
       <button type="button" class="drawer-close" id="drawer-close" aria-label="Close menu">&times;</button>
     </div>
 
+    <a<?= nav_on(['index.php', 'camera.php']) ?> href="<?= base_url('index.php') ?>">Cameras</a>
+    <a<?= nav_on('calendar.php') ?> href="<?= base_url('pages/calendar.php') ?>">Availability</a>
     <?php if ($u): ?>
-      <a<?= nav_on(['index.php', 'camera.php']) ?> href="<?= base_url('index.php') ?>">Cameras</a>
-      <a<?= nav_on('calendar.php') ?> href="<?= base_url('pages/calendar.php') ?>">Availability</a>
       <?php if (!$isAdmin): ?><a<?= nav_on('my-rentals.php') ?> href="<?= base_url('pages/my-rentals.php') ?>">My Rentals</a><?php endif; ?>
       <a<?= nav_on('messages.php') ?> href="<?= base_url('pages/messages.php') ?>">Messages</a>
       <a<?= nav_on('notifications.php') ?> href="<?= base_url('pages/notifications.php') ?>">Notifications<?php if ($unreadNotifs > 0): ?> <span class="count" aria-label="<?= $unreadNotifs ?> unread"><?= $unreadNotifs ?></span><?php endif; ?></a>
