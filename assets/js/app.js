@@ -46,8 +46,8 @@
       res = await fetch(window.AI_ENDPOINT, {
         method: 'POST',
         credentials: 'same-origin',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ messages: history }),
+        // Plain form post: InfinityFree's firewall returns 403 for JSON POSTs
+        body: new URLSearchParams({ payload: JSON.stringify({ messages: history }) }),
       });
     } catch (err) {
       typing.remove();

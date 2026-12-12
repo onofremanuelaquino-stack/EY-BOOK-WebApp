@@ -38,7 +38,9 @@ if (!defined('GEMINI_API_KEY') || GEMINI_API_KEY === '' || GEMINI_API_KEY === 'Y
 
 $model = (defined('GEMINI_MODEL') && GEMINI_MODEL !== '') ? GEMINI_MODEL : 'gemini-flash-latest';
 
-$rawInput = file_get_contents('php://input');
+// Accept a normal form field ("payload", used by the chat because free hosts' firewalls block JSON POSTs)
+// or a raw JSON body (older clients, tests).
+$rawInput = isset($_POST['payload']) ? (string)$_POST['payload'] : file_get_contents('php://input');
 $in = json_decode($rawInput !== false ? $rawInput : '', true);
 $rawHistory = is_array($in['messages'] ?? null) ? array_slice($in['messages'], -10) : [];
 

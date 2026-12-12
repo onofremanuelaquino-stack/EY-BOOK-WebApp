@@ -88,7 +88,7 @@
 })();
 </script>
 
-<script>window.AI_ENDPOINT = <?= json_encode(base_url('api/ai-chat.php')) ?>;</script>
+<script>window.AI_ENDPOINT = <?= json_encode(base_url('pages/assistant.php')) ?>;</script>
 <script src="<?= base_url('assets/js/app.js') ?>?v=<?= filemtime(__DIR__ . '/../assets/js/app.js') ?>"></script>
 </body>
 </html>
