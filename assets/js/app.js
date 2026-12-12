@@ -73,3 +73,14 @@
     out.textContent = days > 0 ? `${days} day(s) × ₱${rate.toLocaleString()} = ₱${(days * rate).toLocaleString()}` : '';
   });
 })();
+
+toggle.onclick = () => {
+  panel.hidden = !panel.hidden;
+  if (!panel.hidden) {
+    try {
+      input.focus({ preventScroll: true });
+    } catch {
+      input.focus();
+    }
+  }
+};

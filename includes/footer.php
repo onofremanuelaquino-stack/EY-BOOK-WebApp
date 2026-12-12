@@ -1,16 +1,18 @@
 <script>
 (function () {
-  const burger = document.getElementById('nav-burger');
-  const closeBtn = document.getElementById('drawer-close');
-  const drawer = document.getElementById('site-drawer');
-  const backdrop = document.getElementById('nav-backdrop');
-  if (!burger || !drawer || !backdrop) return;
+  var burger = document.getElementById('nav-burger');
+  var closeBtn = document.getElementById('drawer-close');
+  var drawer = document.getElementById('site-drawer');
+  if (!burger || !drawer) return;
 
   function setDrawer(open) {
-    drawer.classList.toggle('is-open', open);
-    backdrop.hidden = !open;
-    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
-    document.body.classList.toggle('drawer-open', open);
+    if (open) {
+      drawer.classList.add('is-open');
+      burger.setAttribute('aria-expanded', 'true');
+    } else {
+      drawer.classList.remove('is-open');
+      burger.setAttribute('aria-expanded', 'false');
+    }
   }
 
   burger.addEventListener('click', function (e) {
@@ -20,19 +22,19 @@
   });
 
   if (closeBtn) {
-    closeBtn.addEventListener('click', function () {
+    closeBtn.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
       setDrawer(false);
     });
   }
 
-  backdrop.addEventListener('click', function () {
-    setDrawer(false);
-  });
-
-  drawer.querySelectorAll('a').forEach(function (a) {
-    a.addEventListener('click', function () {
+  drawer.addEventListener('click', function (e) {
+    e.stopPropagation();
+    var link = e.target.closest('a');
+    if (link) {
       setDrawer(false);
-    });
+    }
   });
 
   document.addEventListener('keydown', function (e) {
@@ -42,7 +44,7 @@
   });
 
   window.addEventListener('resize', function () {
-    if (window.innerWidth > 820 && drawer.classList.contains('is-open')) {
+    if (window.innerWidth > 900 && drawer.classList.contains('is-open')) {
       setDrawer(false);
     }
   });
